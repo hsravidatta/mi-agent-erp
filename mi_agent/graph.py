@@ -51,4 +51,8 @@ GRAPH = g.compile()
 
 
 def investigate(context: dict) -> dict:
-    return GRAPH.invoke({"context": context})["finding"]
+    calls = llm.start()
+    f = GRAPH.invoke({"context": context})["finding"]
+    if calls:
+        f["llm_usage"] = list(calls)
+    return f

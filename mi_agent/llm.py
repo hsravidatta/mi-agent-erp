@@ -9,23 +9,29 @@ import os
 import time
 
 _calls: contextvars.ContextVar[list] = contextvars.ContextVar("llm_calls", default=[])
+_cfg: contextvars.ContextVar[dict] = contextvars.ContextVar("llm_cfg", default={})
 
 
-def start() -> list[dict]:
-    """A fresh call list for one investigation (safe when several run at once)."""
+def start(cfg: dict | None = None) -> list[dict]:
+    """A fresh call list for one investigation (safe when several run at once). `cfg` is the platform's
+    Admin → AI models setting sent with the request (mode, base_url, model); env vars are only the fallback."""
     lst: list[dict] = []
     _calls.set(lst)
+    _cfg.set(cfg or {})
     return lst
 
 
 def complete(system: str, user: str) -> str | None:
-    if os.environ.get("LLM_MODE", "rules") != "live" or not os.environ.get("LITELLM_BASE_URL"):
+    cfg = _cfg.get()
+    mode = cfg.get("mode") or os.environ.get("LLM_MODE", "rules")
+    base = cfg.get("base_url") or os.environ.get("LITELLM_BASE_URL", "")
+    if mode not in ("live", "record") or not base:
         return None
-    model = os.environ.get("LITELLM_MODEL_FAST", "mi-fast")
+    model = cfg.get("model") or os.environ.get("LITELLM_MODEL_FAST", "mi-fast")
     t0 = time.monotonic()
     try:
         from langchain_openai import ChatOpenAI
-        llm = ChatOpenAI(base_url=os.environ["LITELLM_BASE_URL"].rstrip("/") + "/v1",
+        llm = ChatOpenAI(base_url=base.rstrip("/") + "/v1",
                          api_key=os.environ.get("LITELLM_API_KEY", "none"),
                          model=model, max_tokens=200, temperature=0.2, timeout=30)
         msg = llm.invoke([("system", system), ("user", user)])

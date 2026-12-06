@@ -6,7 +6,7 @@ def test_root_cause_when_job_exhausts_wps():
          "sap.enqueue.locks": {"entries": 1840, "top_owner": "ZBILL_MONTHEND"},
          "sap.job.status": {"jobs": [{"jobname": "ZBILL_MONTHEND", "status": "active", "parallel_tasks": 32}]},
          "cpi.failed.messages": {"d": {"__count": "40", "results": []}},
-         "sfdc.order.backlog": {"totalSize": 120}, "sfdc.trust.status": {"status": "OK", "source": "emulated"},
+         "sfdc.order.backlog": {"totalSize": 120},
          "sn.change.recent": {"changes": [{"number": "CHG0031902", "short_description": "Increase ZBILL_MONTHEND parallel tasks 4 -> 32"}]}}
     f = rules.analyze({"number": "INC1"}, d)
     assert f["status"] == "root_cause" and f["confidence"] >= 0.9 and "CHG0031902" in f["hypothesis"]

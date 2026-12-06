@@ -1,7 +1,7 @@
 # Agent profile: owned by ERP-SAP-Basis. The MI platform pins this repo at a tagged version.
 name: "Northwind ERP Agent (SAP + Salesforce)"
 lob: erp
-version: 0.1.0
+version: 0.2.0
 port: 8501
 owner_group: ERP-SAP-Basis
 description: "Investigates SAP S/4HANA, SAP Integration Suite and Salesforce order-flow issues during major incidents."
@@ -11,5 +11,5 @@ skills:
     description: "Gather erp evidence through the governed MI tool API and return a structured finding."
     tags: ['sap', 's4hana', 'salesforce', 'cpi', 'order-to-cash']
 # Read-only tools this agent uses. The platform enforces its own allow-list (mi/tools/registry.py POLICY).
-tools: ['sap.wp.status', 'sap.enqueue.locks', 'sap.job.status', 'cpi.failed.messages', 'sfdc.order.backlog', 'sfdc.trust.status', 'sn.change.recent']
+tools: ['dynatrace.problems', 'appd.violations', 'splunk.search', 'sap.wp.status', 'sap.enqueue.locks', 'sap.job.status', 'cpi.failed.messages', 'sfdc.order.backlog', 'sn.change.recent']
 autonomy: read-only        # tier 0; remediation is proposed, never executed by LOB agents

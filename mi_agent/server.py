@@ -12,7 +12,7 @@ from fastapi import FastAPI, Header, Request
 from fastapi.responses import JSONResponse
 
 from mi_agent import PROFILE
-from mi_agent.graph import investigate
+from mi_agent.graph import investigate, run_skills
 
 app = FastAPI(title=PROFILE["name"])
 API_KEY = os.environ.get("A2A_API_KEY", "a2a-dev-key")
@@ -54,7 +54,7 @@ async def jsonrpc(request: Request, x_api_key: str = Header("")) -> JSONResponse
     data = next((p.get("data") for p in parts if p.get("kind") == "data"), None) or {}
     if not data.get("number"):
         return _err(rid, -32602, "data part with 'number' (incident) required")
-    finding = investigate(data)
+    finding = run_skills(data) if data.get("skill") == "run-skills" else investigate(data)
     return JSONResponse({"jsonrpc": "2.0", "id": rid, "result": {
         "kind": "message", "role": "agent", "messageId": uuid.uuid4().hex,
         "parts": [{"kind": "text", "text": finding["hypothesis"]}, {"kind": "data", "data": finding}]}})

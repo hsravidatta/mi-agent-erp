@@ -10,6 +10,10 @@ skills:
     name: Investigate major incident
     description: "Gather erp evidence through the governed MI tool API and return a structured finding."
     tags: ['sap', 's4hana', 'salesforce', 'cpi', 'order-to-cash']
+  - id: run-skills
+    name: Run skill packs
+    description: "Run the steps of the skill packs the platform sends (no LOB rules), with the tools it granted for the step."
+    tags: ['skills']
 # Read-only tools this agent uses. The platform enforces its own allow-list (mi/tools/registry.py POLICY).
 tools: ['dynatrace.problems', 'appd.violations', 'splunk.search', 'sap.wp.status', 'sap.enqueue.locks', 'sap.job.status', 'cpi.failed.messages', 'sfdc.order.backlog', 'sn.change.recent']
 autonomy: read-only        # tier 0; remediation is proposed, never executed by LOB agents

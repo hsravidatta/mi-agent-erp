@@ -12,6 +12,9 @@ Investigates SAP S/4HANA, SAP Integration Suite and Salesforce order-flow issues
 - **Tools:** only through the platform's governed tool API (`POST {MI_TOOLS_URL}/tools/<tool>` with `X-Agent-Key`).
   The platform checks the allow-list and tier, and writes the audit ledger. This agent is **read-only**;
   it proposes actions and never executes them.
+- **Skill packs:** the platform may send skill packs (`skills` in the request) and grant the tools they need for
+  that incident; `mi_agent/skillrun.py` runs their checks and adds the results to the evidence. A2A skill
+  `run-skills` runs only the packs (used by workflow agent steps). See mi-platform docs/19.
 - **Reasoning:** a LangGraph graph `gather → analyze → narrate`. `analyze` is this LOB's rules
   (`mi_agent/rules.py`), and `narrate` optionally calls your LiteLLM server when `LLM_MODE=live`.
 
